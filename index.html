@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-commerce</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Simpel cart pake localStorage
+    function addToCart(product, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ product, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(product + " ditambahkan ke keranjang!");
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>commerce</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cart.html">Keranjang</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Produk Terbaru</h2>
+    <div class="products">
+      <div class="product-card">
+        <img src="Screenshot 2025-09-08 090004.png" alt="Produk 1">
+        <h3>Kalkulator Sample</h3>
+        <p>Rp1</p>
+        <button onclick="addToCart('Produk 1', 100000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product-card">
+        <img src="Screenshot 2025-09-08 090004.png" alt="Produk 2">
+        <h3>Kalkulator Digital</h3>
+        <p>Rp500</p>
+        <button onclick="addToCart('Produk 2', 150000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product-card">
+        <img src="Screenshot 2025-09-08 090004.png" alt="Produk 3">
+        <h3>Code Kalkulatoor</h3>
+        <p>Rp5000</p>
+        <button onclick="addToCart('Produk 3', 200000)">Tambah ke Keranjang</button>
+      </div>
+    </div>
+    <div class="products">
+      <div class="product-card">
+        <img src="Screenshot 2025-09-08 090004.png" alt="Produk 1">
+        <h3>Kalkuator Anomali</h3>
+        <p>Rp500</p>
+        <button onclick="addToCart('Produk 1', 100000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product-card">
+        <img src="Screenshot 2025-09-08 090004.png" alt="Produk 2">
+        <h3>Kalkulator Pro</h3>
+        <p>Rp1.000.000</p>
+        <button onclick="addToCart('Produk 2', 150000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product-card">
+        <img src="Screenshot 2025-09-08 090004.png" alt="Produk 3">
+        <h3>Kalkuulator step 1</h3>
+        <p>Rp200.000</p>
+        <button onclick="addToCart('Produk 3', 200000)">Tambah ke Keranjang</button>
+      </div>
+    </div>
+    <div class="products">
+      <div class="product-card">
+        <img src="Screenshot 2025-09-08 090004.png" alt="Produk 1">
+        <h3>Kalkuulator step 2</h3>
+        <p>Rp250.000</p>
+        <button onclick="addToCart('Produk 1', 100000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product-card">
+        <img src="Screenshot 2025-09-08 090004.png" alt="Produk 2">
+        <h3>Kalkuulator step 3</h3>
+        <p>Rp300.000</p>
+        <button onclick="addToCart('Produk 2', 150000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product-card">
+        <img src="Screenshot 2025-09-08 090004.png" alt="Produk 3">
+        <h3>Kalkulator sin,cos</h3>
+        <p>Rp200.000</p>
+        <button onclick="addToCart('Produk 3', 200000)">Tambah ke Keranjang</button>
+      </div>
+    </div>
+    <div class="products">
+      <div class="product-card">
+        <img src="Screenshot 2025-09-08 090004.png" alt="Produk 1">
+        <h3>Kalkulator Klasik</h3>
+        <p>Rp100.000</p>
+        <button onclick="addToCart('Produk 1', 100000)">Tambah ke Keranjang</button>
+      </div>
+      <!-- <div class="product-card">
+        <img src="https://via.placeholder.com/200" alt="Produk 2">
+        <h3>Produk 2</h3>
+        <p>Rp 150.000</p>
+        <button onclick="addToCart('Produk 2', 150000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/200" alt="Produk 3">
+        <h3>Produk 3</h3>
+        <p>Rp 200.000</p>
+        <button onclick="addToCart('Produk 3', 200000)">Tambah ke Keranjang</button>
+      </div>
+    </div>
+    <div class="products">
+      <div class="product-card">
+        <img src="https://via.placeholder.com/200" alt="Produk 1">
+        <h3>Produk 1</h3>
+        <p>Rp 100.000</p>
+        <button onclick="addToCart('Produk 1', 100000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/200" alt="Produk 2">
+        <h3>Produk 2</h3>
+        <p>Rp 150.000</p>
+        <button onclick="addToCart('Produk 2', 150000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/200" alt="Produk 3">
+        <h3>Produk 3</h3>
+        <p>Rp 200.000</p>
+        <button onclick="addToCart('Produk 3', 200000)">Tambah ke Keranjang</button>
+      </div> -->
+    </div>
+    
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ecommerce</p>
+  </footer>
+</body>
+</html>

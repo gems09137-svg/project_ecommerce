@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang - Mini E-Commerce</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let cartTable = document.getElementById("cart-items");
+      let total = 0;
+
+      cartTable.innerHTML = "";
+      cart.forEach((item, index) => {
+        total += item.price;
+        cartTable.innerHTML += `
+          <tr>
+            <td>${item.product}</td>
+            <td>Rp ${item.price.toLocaleString()}</td>
+            <td><button onclick="removeItem(${index})">Hapus</button></td>
+          </tr>`;
+      });
+
+      document.getElementById("total").innerText = "Rp " + total.toLocaleString();
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    function checkout() {
+      alert("Checkout berhasil! Terima kasih sudah belanja.");
+      localStorage.removeItem("cart");
+      loadCart();
+    }
+
+    window.onload = loadCart;
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Keranjang Belanja</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cart.html">Keranjang</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Produk</th>
+          <th>Harga</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items">
+      </tbody>
+    </table>
+
+    <h3>Total: <span id="total">Rp 0</span></h3>
+    <button onclick="checkout()">Checkout</button>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ecommerce</p>
+  </footer>
+</body>
+</html>
